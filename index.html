@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A variance bound for odd-length binary quantum codes of distance two · Zirun Nie</title>
+<meta name="description" content="A dimension bound for arbitrary binary distance-two quantum codes at odd block length. The first-order relative deficit from the Singleton ceiling is at least 13/9 times the reciprocal length.">
+<meta name="citation_title" content="A variance bound for odd-length binary quantum codes of distance two">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/odd-distance-two-variance/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/odd-distance-two-variance/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Quantum information theory · Preprint 1.0</div>
+<h1>A variance bound for odd-length binary quantum codes of distance two</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/odd-distance-two-variance/blob/v1.0/check.py">Exact tests</a>
+</nav>
+<h2>How large can a binary quantum code be if it detects every single-qubit error?</h2>
+<p>At odd length n the Singleton bound is 2^(n−2). We prove that n times the relative deficit is at least 13/9 − 3/n − 540/n² for all odd n ≥ 101. The bound treats arbitrary code subspaces, including impure and nonadditive codes. The first-order coefficient improves on 4/3 in <a href="https://aixiv.online/abs/2612.03867">Chucheng Xiang's December 2026 paper</a>, which strengthened <a href="https://arxiv.org/abs/quant-ph/9704043">Rains's bound</a> for odd-length distance-two binary quantum codes.</p>
+<p>Two partial-trace complements agree after erasure of the other site. This identity and a common kernel constraint force a variance loss. A cubic weight estimate yields the dimension bound and the necessary limiting distribution of Pauli weights at the new coefficient. We also give a quadratic inequality for pure codes. The optimal order of the deficit and the seven-qubit dimension-25 question remain open.</p>
+<h2 lang="zh">奇数长度的量子检错码最多能保留多少维？</h2>
+<p lang="zh">对于能检出任意单量子比特错误的二元量子码，本文把相对 Singleton 上限的损失下界的首项系数从 4/3 提到 13/9。证明同时考察从两个位置出发擦除量子比特的结果，也适用于各位置偏差不同的码。</p>
+<h2>Verification</h2>
+<p>Exact checks use only the Python standard library. Run <code>python check.py</code>. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
+
+<footer>
+<p>Zirun Nie (2026). <cite>A variance bound for odd-length binary quantum codes of distance two</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0">https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0</a></p>
+<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
+</footer></main></body></html>

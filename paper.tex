@@ -1,0 +1,640 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\av}{\mathop{\rm av}\nolimits_i}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\frob}[1]{\left\lVert #1\right\rVert_2}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={A variance bound for odd-length binary quantum codes of distance two},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A variance bound for odd-length binary\\quantum codes of distance two\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We bound the dimension $K$ of a subspace of $n$ qubits that detects
+every error on one qubit. For odd $n$ the relative deficit
+$1-K/2^{n-2}$ is at least $13/(9n)-O(n^{-2})$, improving the
+leading coefficient $4/3$ of Xiang. We allow nonadditive codes
+and arbitrary one-site marginals. The proof compares each
+partial-trace complement with their mean. Erasing a second site
+in either order gives the same operator. This compatibility forces
+a lower bound on the variance lost under one more local average.
+A cubic weight inequality converts the variance into a dimension
+bound. We also determine the limiting distribution of Pauli
+weights in the complements for any sequence attaining the new
+coefficient.
+
+\section{One erasure, viewed from two sites}
+
+Suppose a quantum code occupies almost a quarter of the space of
+$n$ qubits. For a pure distance-two code, the code and its three
+Pauli translates at a site $i$ are orthogonal. Their complement
+is small. It depends on $i$, so one can ask whether all $n$
+complements could have the weight distribution most favorable
+to a large code.
+
+There is a restriction on this choice. Average the complement
+at $i$ over the four Pauli operations at $j$. One obtains
+precisely the same operator by interchanging $i$ and $j$.
+Moreover, the original code lies in the kernel of every
+complement. We will use both facts in a variance estimate.
+For general codes the complements become signed operators.
+The error in the kernel condition is then controlled by Pauli
+coefficients of weights one and two.
+
+Let $P$ be an orthogonal projection of rank $K>0$ on
+$(\C^2)^{\otimes n}$. The error detection condition is
+\begin{equation}\label{KL}
+              P\sigma_iP=u_{i,\sigma}P
+              \qquad(\sigma=X,Y,Z,\quad 1\le i\le n),
+\end{equation}
+where $X,Y,Z$ are the Pauli matrices and the subscript indicates
+the tensor factor. This is the distance-at-least-two condition
+\cite{KL,Rains}. We call the code pure if every $u_{i,\sigma}$
+vanishes. Put
+\[
+             s=4K/2^n,\qquad c=1-s .
+\]
+The quantum Singleton bound gives $c\ge0$ for $n\ge2$.
+At even length equality is attained by the common $+1$
+eigenspace of $X^{\otimes n}$ and $Z^{\otimes n}$. Each error
+in \eqref{KL} anticommutes with at least one generator.
+At odd length the two generators anticommute with each other.
+
+\begin{theorem}\label{general}
+For every odd $n\ge101$ and every projection satisfying
+\eqref{KL},
+\begin{equation}\label{finite}
+                 nc\ \ge\ \frac{13}{9}-\frac3n-\frac{540}{n^2}.
+\end{equation}
+In particular the lower limit of $nc$ along any sequence of
+such codes of increasing odd lengths is at least $13/9$.
+\end{theorem}
+
+For pure codes the following family of inequalities is convenient
+at finite length. Define
+\[
+ q=\frac{n+3}{4n},\qquad
+ u(t)=t^2+\frac{3q}4+\frac{q^2}4-2qt+\frac{2t-q}{n},
+ \qquad p(t)=(1-t)^2+\frac{2t-1}{n}.
+\]
+\begin{theorem}\label{pure}
+Let $n\ge3$ be odd and let the code be pure.
+For every $t$ with $2t+1/n\ge 1+q/4$,
+\begin{equation}\label{quad}
+            \frac{t^2}n(1-c^2)\le u(t)c-p(t)c^2 .
+\end{equation}
+\end{theorem}
+
+\paragraph{Comparison.}
+For $n=2m+1$, Rains's shadow bound gives $c\ge1/(2m)$
+\cite[Theorem~2]{Rains}. Xiang introduced shifted partial-trace
+complements and obtained an asymptotic lower bound with leading
+term $4/(3n)$ for general codes \cite[Theorems~2 and~3]{Xiang}.
+The conversion uses $K/4^{m-1}=2(1-c)$.
+Our improvement concerns the coefficient of the reciprocal length.
+The construction of Smolin, Smith and Wehner \cite{SSW} gives
+$c=O(n^{-1/2})$. The order of the optimal deficit remains open.
+
+Small lengths present a different difficulty. Exact certificates
+for particular parameters are discussed in \cite{SDP,Xiang7,Xiang}.
+In particular the bounds here leave open whether seven qubits can
+support dimension $25$. We use Xiang's local spectral
+decomposition and retain the dependence between different sites.
+The new estimate is Lemma~\ref{loss}, which holds also at even
+length. The odd-length restriction enters when a spin flip forces
+mass into the upper Pauli weights.
+
+\section{The local complements}\label{local}
+
+Write $\tau=2^{-n}\Tr$ and $\frob{A}^2=\tau(A^*A)$.
+Let $\cP_i=\{I,X_i^{\rm P},Y_i^{\rm P},Z_i^{\rm P}\}$ be the four
+one-site Pauli operations, with the superscript distinguishing
+them from operators introduced below. Define
+\[
+ \E_i A=\tfrac14\sum_{\sigma\in\cP_i}\sigma A\sigma
+          =\tfrac12 I_i\otimes\Tr_i A,\qquad
+ \E=\av\E_i,\qquad D_i=I-4\E_i P,\qquad R=\av D_i .
+\]
+Here $\av$ denotes $n^{-1}\sum_{i=1}^n$ and the erased tensor
+factor is placed back in its original position. The maps $\E_i$
+are commuting orthogonal projections for the normalized trace
+inner product. They preserve the trace. In a product inside a
+trace paired with a fixed point of $\E_i$, one can replace the
+other factor by its average. Also $\E_i(BA)=B\E_i A$ whenever
+$\E_i B=B$, and likewise on the right.
+
+Rotate the three Pauli coordinates at each site so that
+$PZ_i^{\rm P}P=r_iP$ and the two other compressions vanish,
+where $r_i=(\sum_\sigma u_{i,\sigma}^2)^{1/2}\le1$ with the
+sum over the three nonidentity matrices. This rotation preserves
+$\E_i$. Use
+\[
+             z^2=\sum_i r_i^2,\qquad M=sz^2/n,\qquad C=c+M .
+\]
+We take $z\ge0$. We will bound $z$ before applying the estimates
+that require every $r_i<1$.
+
+\begin{lemma}\label{structure}
+We have $D_iP=-r_i Z_i^{\rm P}P$, $\tau D_i=c$ and
+$\tau D_i^2=c+sr_i^2$. If $r_i<1$, there is a projection $Y_i$
+of trace $c$ with
+\[
+ D_i=Y_i+F_i,\quad F_iY_i=Y_iF_i=0,\quad
+ F_i^2=r_i^2(I-Y_i),\quad \tau F_i=0 .
+\]
+In particular $-r_i I\le D_i\le I$. In the pure case $D_i$ is
+a projection orthogonal to $P$.
+\end{lemma}
+\begin{proof}
+Use the partial-trace description of \cite[Lemma~1]{Xiang}.
+In the eigenbasis of $Z_i^{\rm P}$, write an orthonormal basis
+of the code as $|0\rangle v_{0l}+|1\rangle v_{1l}$.
+Equation~\eqref{KL} gives
+\[
+  \langle v_{bl},v_{b'l'}\rangle=
+     \delta_{bb'}\delta_{ll'}(1+(-1)^b r_i)/2 .
+\]
+Thus twice the partial trace of $P$ has eigenvalue
+$1+(-1)^b r_i$ on each nonzero $v_{bl}$. This proves the
+identity on the code even when a whole row vanishes.
+Furthermore $\tau D_i=1-s$ and
+$\tau D_i(I-D_i)=4\tau D_i P=-sr_i^2$.
+When both rows occur, take $Y_i$ to project off the $2K$
+normalized vectors on the remaining sites and tensor back with
+$I_i$. On its orthogonal complement the two eigenvalues of
+$D_i$ are $r_i,-r_i$ with equal multiplicities.
+\end{proof}
+
+The central identity and the two ways to read it are
+\begin{equation}\label{common}
+ \E_j D_i=\E_i D_j,\qquad X_i=\E_i R=\E D_i .
+\end{equation}
+The first expression for $X_i$ allows comparison with the kernel
+of $R$ in the pure case. The second gives
+\begin{equation}\label{localavg}
+ X_i=qD_i+(1-q)U_i,\qquad
+ U_i=\T_i D_i,\qquad
+ \T_i A=\frac{1}{3(n-1)}
+ \sum_{j\ne i}\ \sum_{\sigma\in\cP_j\setminus\{I\}}
+                           \sigma A\sigma .
+\end{equation}
+Indeed the four terms at site $i$ and the identity operations
+at the other sites fix $D_i$. This accounts for $q=(n+3)/(4n)$.
+The map $\T_i$ is self-adjoint for the trace inner product.
+
+Use the moments
+\begin{align*}
+ a&=\tau R^2=\av\tau D_i X_i,& b&=\av\tau X_i^2,\\
+ d&=\tau R^3,& h&=\av\tau D_i X_i^2 .
+\end{align*}
+The expression for $a$ follows from $\E_i D_i=D_i$. In particular
+\begin{equation}\label{mom}
+ \av\tau D_i^2=C,\quad b\le a\le C,\quad
+ G=a-b=\av\frob{R-X_i}^2,\quad
+ d-h=\av\tau D_i(R-X_i)^2 .
+\end{equation}
+In the last identity average the cross terms by $\E_i$ and
+use $\av D_i=R$.
+
+\section{The cost of a common kernel}
+
+Suppose first that $P$ is pure. A relation such as $X_i\ge qD_i$
+would follow just from positivity in \eqref{localavg}. It would
+still hold if the other three Pauli operations at each $j\ne i$
+were replaced by arbitrary unitaries. There is more information
+in $\E_i R=X_i$. For any of the four translates of $P$ at $i$,
+the squared norm of $X_i$ on that translate is the same. On
+$P$ itself the corresponding norm of $R$ vanishes. The other
+three translates must account for the entire inner product
+with $R$.
+
+\begin{lemma}\label{loss}
+Define $\eps=4\tau P R^2$ and $U=b-h$. Then $U\ge0$ and
+\begin{equation}\label{var}
+              G\ge \tfrac14(a-h)+\tfrac34(d-h)-\sqrt{\eps U}.
+\end{equation}
+In particular, for a pure code,
+\begin{equation}\label{purevar}
+              a\ge q C,\qquad G\ge\tfrac q4(C-a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $W=a-d$. With $P_{i\sigma}=\sigma P\sigma$ we have
+$\sum_{\sigma\in\cP_i}P_{i\sigma}=I-D_i$. Therefore
+\begin{align*}
+ W&=\av\sum_\sigma\frob{R P_{i\sigma}}^2,\\
+ U&=\av\sum_\sigma\frob{X_i P_{i\sigma}}^2
+   =\av\sum_\sigma\tau P_{i\sigma} R X_i .
+\end{align*}
+The last identity uses $\E_i R=X_i$ since both $X_i$ and $I-D_i$
+are fixed by $\E_i$. Although individual summands can be complex,
+their sum is real. The four squared norms in the second line
+are equal for each fixed $i$. Separate the identity operation
+from the other three. Cauchy--Schwarz on each part gives
+\[
+ U\le \tfrac12\sqrt{\eps U}+\tfrac12\sqrt{3WU}.
+\]
+Indeed the contribution to $W$ from the identity operation is
+$\eps/4$ and that from the other three is at most $W$.
+It follows that $W\ge\frac43(U-\sqrt{\eps U})$. For $U>0$
+one can first isolate $\sqrt{3W}\ge 2\sqrt U-\sqrt\eps$ and
+square when the right side is positive. If it is nonpositive,
+or $U=0$, the assertion is immediate. Now
+$G=W-U+d-h$ and $U=a-h-G$, which give \eqref{var}.
+
+For a pure code, $RP=0$ and $d-h\ge0$ by \eqref{mom}.
+Also $0\le U_i\le I$ and $D_i^2=D_i$. From \eqref{localavg},
+$\tau D_i X_i\ge q\tau D_i$ and
+\[
+ \tau D_i X_i^2
+ \le q^2\tau D_i+(1-q^2)\tau D_i U_i
+ =(1+q)\tau D_i X_i-q\tau D_i .
+\]
+The inequality uses $U_i^2\le U_i$ inside a trace against $D_i$.
+Averaging gives $a-h\ge q(C-a)$, as required.
+\end{proof}
+
+For comparison, if one did not separate the identity operation,
+the same argument would yield only $W\ge U$. In the pure case
+this loses the entire term $q(C-a)/4$.
+
+\section{Codes with biased marginals}
+
+We keep the small terms in the kernel argument. The total bias
+$z$ may be distributed unevenly. Replacing each $r_i$ by the
+largest one too early would weaken the finite bound.
+
+\begin{lemma}\label{bias}
+Suppose every $r_i<1$. Then
+\begin{align}
+ a&\ge q C-(1-q)(2cz/\sqrt n+M),                         \label{lowA}\\
+ h&\le (1+q)a-q C+2cz/\sqrt n+3M,                        \label{highH}\\
+ d-h&\ge- C z/(2\sqrt n).                                \label{lowD}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For a fixed $i$ abbreviate $D_i,Y_i,F_i,U_i,\T_i,r_i$ by
+$D,Y,F,V,\T,r$. Put $M_i=sr^2$ and $C_i=c+M_i$.
+Expanding $\tau D V$ with $D=Y+F$ gives a nonnegative
+term $\tau Y\T Y$, two cross terms each bounded below by
+$-rc$, and $\tau F\T F\ge-M_i$ by the contraction of $\T$
+in the trace inner product. Thus
+$\tau D X_i\ge qC_i-(1-q)(2rc+M_i)$. Average and use
+$\av r_i\le z/\sqrt n$.
+
+For the second estimate put $L=\tau D^2 V$ and $J=\tau D V$.
+Since $\|V\|_\infty\le1$ and $\tau(I-Y)=s$,
+\[
+ L-J=r^2\tau (I-Y)V-\tau F V\le rc+2M_i .
+\]
+Here $-\tau F V\le rc+M_i$ by the same two bounds as above.
+The average of the conjugates of $D^2$ dominates $V^2$.
+Taking the trace of this inequality against $D+rI\ge0$
+and using self-adjointness of $\T$ gives
+\[
+             \tau D V^2\le L+r(C_i-\tau V^2)
+                         \le L+rc+M_i .
+\]
+Since $\tau D^3=c$, expansion of \eqref{localavg} now gives
+\begin{align*}
+ \tau D X_i^2-(1+q)\tau D X_i+q C_i
+     &=q^2(c-C_i)+(1-q^2)(L-J)
+                   +(1-q)^2(\tau D V^2-L)\\
+     &\le 2rc+3M_i .
+\end{align*}
+Averaging proves \eqref{highH}.
+
+Finally put $g_i=\frob{R-X_i}^2$. We have $g_i\le a$ and
+$G\le C/4$. To see the latter, set $B=I-4P$. Then
+$R=\E B$, $C=\tau B\E B$ and
+$G=\tau B(\E^2-\E^3)B$. The scalar inequality
+$x^2(1-x)\le x/4$ on the spectrum $[0,1]$ of the positive
+contraction $\E$ proves the claim. Using \eqref{mom} we find
+\[
+      d-h\ge-\av r_i g_i
+       \ge-(z/\sqrt n)\sqrt{aG}\ge-Cz/(2\sqrt n).
+\]
+\end{proof}
+
+Averaging the identity $D_iP=-r_i Z_i^{\rm P}P$ before taking its
+squared norm gives
+\begin{equation}\label{biasnorm}
+    \eps=\frac{4}{n^2}\tau P
+             \left(\sum_i r_i Z_i^{\rm P}\right)^2 .
+\end{equation}
+Only the two-site coefficients still need to be estimated.
+This gains a factor of order $n$ over averaging the individual
+squared norms.
+
+\section{Pauli weights and a cubic polynomial}
+
+Index the Pauli strings $L$ by the number $k$ of identity factors.
+Thus a string of weight $w$ has $k=n-w$. Write
+\[
+      x_k=k/n,\qquad
+      y_k=16\sum_{\wt(L)=n-k}|\tau PL|^2 .
+\]
+The strings form an orthonormal basis and $\E L=x_k L$. We have
+$y_n=s^2$, $y_{n-1}=s^2 z^2$, and
+\begin{equation}\label{fourier}
+    (C,a,b)=c^2(1,1,1)+
+              \sum_{k<n}(x_k,x_k^2,x_k^3)y_k .
+\end{equation}
+Indeed $B=I-4P$ has constant coefficient $c$. The three moments
+are $\tau B\E^j B$ for $j=1,2,3$, respectively.
+
+For odd $n$ the spin flip gives
+\begin{equation}\label{odd}
+                     \sum_{\substack{k<n\\ k\ {\rm odd}}}y_k
+                           \ge1-c^2 .
+\end{equation}
+For completeness, conjugate the transpose of $P$ by the tensor
+product of the Pauli $Y$ matrices, taking the transpose in
+the local computational bases. This sends a string of weight $w$
+to $(-1)^w$ times itself and preserves positivity. Hence the
+trace product with $P$ is nonnegative. The even weights have at
+least half the total mass $16\tau P^2=4s$. Removing weight zero
+leaves $2s-s^2=1-c^2$. This is the weight-zero shadow
+inequality of \cite{Rains}.
+
+\begin{lemma}\label{poly}
+For odd $n\ge3$ and real $t$, set
+\[
+ f_t(x)=x(x-t)^2+\frac{x(2t-x)}n,\qquad
+ B_t=2t+1/n-1-q/4.
+\]
+Then
+\begin{align}
+ \frac{t^2}{n}(1-c^2)+f_t(1-1/n)s^2z^2
+ &\le b-(2t+1/n)a+(t^2+2t/n)C-p(t)c^2.                 \label{cubic}
+\end{align}
+If $B_t\ge0$, $a\ge q C-\Delta$ and
+$G\ge q(C-a)/4-H$, the right side is at most
+\begin{equation}\label{converted}
+                 u(t)C-p(t)c^2+B_t\Delta+H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $f_t(0)=0$, $f_t(1)=p(t)$ and
+\[
+                 f_t(x)=t^2/n+(x-1/n)(x-t)^2 .
+\]
+Each positive grid point contributes at least $t^2/n$ per unit
+of mass. Use \eqref{odd} and retain the full term at $k=n-1$,
+which is even. Equation~\eqref{fourier} gives \eqref{cubic}.
+Substituting $b=a-G$ leaves the coefficient $-B_t$ on $a$
+after using the bound on $G$. The lower estimate on $a$ proves
+\eqref{converted}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pure}]
+Here $C=c$, $z=0$ and \eqref{purevar} supplies $\Delta=H=0$.
+Apply Lemma~\ref{poly}.
+\end{proof}
+
+The limiting coefficient in this argument is easy to optimize.
+For $c$ of order $1/n$ and vanishing biases the leading terms of
+\eqref{quad} give a bound on $nc$ with coefficient
+\[
+          \frac{t^2}{(t-1/4)^2+9/64}.
+\]
+It is maximized at $t=13/16$, with value $13/9$. The same
+choice leaves a strictly positive coefficient at weight one
+in \eqref{cubic}. This will absorb the cost of nonzero biases.
+
+\section{Uniform control of the bias}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+We may assume $nc<13/9$, since otherwise there is nothing to
+prove. Thus $s\ge197/200$. The term $y_{n-1}$ of \eqref{fourier}
+gives
+\[
+      (1-1/n)s^2z^2\le C=c+sz^2/n.
+\]
+The coefficient $(1-1/n)s^2-s/n$ is greater than $19/20$
+for $n\ge101$ using the stated bounds on $s$. Hence
+\begin{equation}\label{crude}
+          z^2\le\frac{8}{5n},\qquad z<1/5,\qquad nC<3/2 .
+\end{equation}
+In particular Lemma~\ref{bias} applies. Also
+$y_{n-2}\le C/(1-2/n)\le3/(2(n-2))$. The terms in
+\eqref{biasnorm} with two distinct sites are bounded using
+$\sum_{i<j}(2r_i r_j)^2\le2z^4$ and the sum of squared Pauli
+coefficients of weight two. We obtain
+\begin{equation}\label{imp}
+  \eps\le n^{-2}(s+\sqrt{2y_{n-2}})z^2
+       \le\frac{5z^2}{4n^2},\qquad U\le(1+z)b\le\frac{9}{5n}.
+\end{equation}
+For $U$ we used $I-D_i\le(1+z)I$. In particular
+$\sqrt{\eps U}\le3z/(2n^{3/2})$.
+
+Use Lemmas~\ref{loss} and~\ref{bias}. In Lemma~\ref{poly} we may
+take
+\begin{align*}
+ \Delta&=\tfrac34(2cz/\sqrt n+M),\\
+ H&=\left(\tfrac12 c+\tfrac38 C\right)z/\sqrt n
+                          +\tfrac34 M+\frac{3z}{2n^{3/2}} .
+\end{align*}
+At $t=13/16$, direct substitution gives
+\begin{align*}
+ B_t&=\tfrac9{16}+\tfrac{13}{16n}<\tfrac{23}{40},\\
+ u(t)&=\tfrac{117}{256}+\tfrac{13}{16n}-\tfrac{39}{64n^2}
+                                                      <\tfrac{467}{1000},\\
+ f_t(1-1/n)&=\tfrac9{256}+\tfrac{55}{256n}
+                         +\tfrac7{4n^2}-\tfrac2{n^3}\ge\tfrac9{256}.
+\end{align*}
+Thus $s^2 f_t(1-1/n)\ge17/500$. Multiply \eqref{cubic} and
+\eqref{converted} by $n$ and discard the nonpositive term
+$-np(t)c^2$. With $nM=sz^2$ the result is
+\begin{equation}\label{absorb}
+ \frac{169}{256}(1-c^2)+\frac{17n}{500}z^2
+ \le u(t)nc+\frac{33}{20}z^2+\frac{41}{10\sqrt n}z .
+\end{equation}
+Indeed the coefficient of $z^2$ on the right is at most
+$467/1000+3(23/40)/4+3/4<33/20$. For $z/\sqrt n$ use
+\[
+ \left(\tfrac32\cdot\tfrac{23}{40}+\tfrac12\right)
+             \tfrac{13}9+\tfrac38\cdot\tfrac32+\tfrac32
+                 <\tfrac{41}{10}.
+\]
+Since $17n/500-33/20\ge7n/400$, completing the square
+in $z$ costs at most $1681/(7n^2)$. Consequently
+\[
+ \frac{169}{256}\le
+ \frac{117}{256}nc+\frac{169}{144n}
+ +\left(\frac{1681}7+\frac{169}{256}\left(\frac{13}9\right)^2
+     \right)n^{-2}.
+\]
+Dividing by $117/256$ and rounding the two error coefficients
+up gives \eqref{finite}.
+\end{proof}
+
+\subsection{Necessary shape of a sequence at the bound}
+
+The comparison of moments also has a stability consequence.
+It describes the Pauli coefficients that survive a random
+one-site erasure. A string with $k$ identity factors survives
+with probability $x_k$.
+
+\begin{corollary}\label{rigid}
+Suppose $n$ tends to infinity through odd lengths with $nc\to13/9$.
+Then $z^2=o(1/n)$, $y_1\to1$ and, in the sense of weak
+convergence of probability measures,
+\[
+ \frac{1}{C}\left(c^2\delta_1+
+      \sum_{k<n}x_k y_k\delta_{x_k}\right)
+           \ \longrightarrow\ \frac9{13}\delta_0+\frac4{13}\delta_{13/16}.
+\]
+Here $y_1$ denotes the mass at Pauli weight $n-1$.
+\end{corollary}
+\begin{proof}
+The bounds \eqref{crude} still hold for all sufficiently large
+$n$, by the same proof with $nc=13/9+o(1)$. All strict numerical
+allowances in \eqref{absorb} remain valid. The constant terms on
+its two sides have the same limit, forcing $nz^2\to0$.
+The gap in \eqref{cubic} is therefore $o(1/n)$.
+By the identity for $f_t$ in Lemma~\ref{poly}, with $t=13/16$,
+\[
+         \sum_{k=1}^{n-1}(x_k-1/n)(x_k-t)^2 y_k=o(1/n).
+\]
+The omitted weight-one term satisfies the same estimate on its
+own since $z^2=o(1/n)$. For $k\ge2$ we have
+$x_k-1/n\ge x_k/2$. Consequently the $x_k y_k$ mass with $k\ge2$
+concentrates within any fixed neighborhood of $t$ up to
+$o(1/n)$. Its unweighted mass there is $O(1/n)$ if the
+neighborhood stays away from zero. Outside it the unweighted
+mass for $k\ge2$ is $o(1)$ since $x_k\ge2/n$. The unused
+nonnegative slack in \eqref{odd}, multiplied by $t^2/n$,
+is also $o(1/n)$. Hence $y_1\to1$. Now $nC\to13/9$
+and $c^2/C\to0$, proving the claim.
+\end{proof}
+
+\section{Verification and numerical consequences}
+
+For an indication of the size of the change, the table gives
+lower bounds on $nc$ for general codes. The middle column rounds
+down the value from the root in $[3/2,2]$ of
+Xiang's cubic \cite[Eq.~(8)]{Xiang} after converting to $nc$.
+The last column rounds down \eqref{finite}.
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+$n$ & Xiang's cubic & Theorem~\ref{general}\\
+\hline
+101 & 1.3372 & 1.3618\\
+201 & 1.3354 & 1.4161\\
+501 & 1.3342 & 1.4363\\
+1001 & 1.3337 & 1.4409\\
+\hline
+\end{tabular}
+\end{center}
+To identify the root, write $x=2(1-c)$. The cubic is decreasing
+on $3/2\le x\le2$ for $m=(n-1)/2\ge50$. Its second derivative
+is negative there and its derivative at $3/2$ is negative,
+directly from the coefficients. The sign checks in
+\texttt{check.py} bracket its root to the displayed precision.
+
+For pure codes, using $t=0.8934,0.885,0.8677$ in
+\eqref{quad} at $n=23,25,31$, respectively, gives
+\[
+          K\le 1\,973\,776,\qquad
+          K\le 7\,932\,452,\qquad K\le 513\,072\,314 .
+\]
+For example at length $25$ the two-copy pure bound reported
+in \cite[Table~2]{Xiang} is $7\,937\,377$.
+The stated values of $t$ are rational choices. No optimality
+in $t$ is required. The program checks the inequality at each
+listed integer and its failure at the next integer. It checks
+monotonicity on the excluded interval as well.
+
+We also tested the operator identities on two five-qubit codes.
+For the first, apply $Z$ strings to the cycle graph state using
+the zero word and the five rotations of $11010$, as in the
+codeword-stabilized construction \cite{CWS}. For the second,
+put $v_a=|a\rangle+|15-a\rangle$ on four qubits, in binary
+notation. Use the span of $2|0\rangle v_a+|1\rangle v_b$
+for $(a,b)=(0,3),(5,6)$. The latter has $z=3/5$.
+The program checks the error compressions, the two expressions
+for $X_i$, the moments by direct multiplication and by enumeration
+of all $4^5$ Pauli strings, and \eqref{var}. The rank-six example
+has $(C,a,b,d,h)=(1/4,1/10,7/100,1/25,1/25)$ and $\eps=0$.
+For the rank-two code $\eps=9/2500$. All calculations use
+rational arithmetic, with the phases of the Pauli strings
+dropped where only squared moduli enter.
+
+\needspace{9\baselineskip}
+\section*{Acknowledgment}
+The author set the research objective and requested a proof with
+reproducible checks. Astra, an OpenAI Codex assistant, selected
+the problem, reviewed earlier bounds, developed the variance
+argument and the estimates for biased marginals, and wrote the
+manuscript and the exact verification program.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{SDP}
+G. Angl\`es Munn\'e and F. Huber, \emph{SDP bounds on quantum
+codes: rational certificates}, \href{https://arxiv.org/abs/2603.19901}{arXiv:2603.19901} (2026).
+
+\bibitem{CWS}
+A. Cross, G. Smith, J. A. Smolin and B. Zeng, \emph{Codeword
+stabilized quantum codes}, IEEE Trans. Inf. Theory \textbf{55}
+(2009), 433--438. \href{https://doi.org/10.1109/TIT.2008.2008136}{doi:10.1109/TIT.2008.2008136}.
+
+\bibitem{KL}
+E. Knill and R. Laflamme, \emph{Theory of quantum error-correcting
+codes}, Phys. Rev. A \textbf{55} (1997), 900--911.
+\href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+
+\bibitem{Rains}
+E. M. Rains, \emph{Quantum codes of minimum distance two},
+IEEE Trans. Inf. Theory \textbf{45} (1999), 266--271.
+\href{https://arxiv.org/abs/quant-ph/9704043}{arXiv:quant-ph/9704043}.
+
+\bibitem{SSW}
+J. A. Smolin, G. Smith and S. Wehner, \emph{Simple family of
+nonadditive quantum codes}, Phys. Rev. Lett. \textbf{99} (2007),
+130505. \href{https://arxiv.org/abs/quant-ph/0701065}{arXiv:quant-ph/0701065}.
+
+\bibitem{Xiang7}
+C. Xiang, \emph{No general $((7,26,2))_2$ quantum error-correcting
+code exists: a machine-checked proof of $24\le K_{\max}^{(2)}(7,2)
+\le25$}, \href{https://doi.org/10.5281/zenodo.25004278}{Zenodo 25004278} (2026).
+
+\bibitem{Xiang}
+C. Xiang, \emph{Universal analytic upper bounds beyond Rains's
+linear programming limit and exact rational three-copy certificates
+for odd-length distance-two binary quantum codes},
+\href{https://aixiv.online/abs/2612.03867}{aiXiv:2612.03867}
+(12 December 2026).
+\end{thebibliography}
+\end{document}
