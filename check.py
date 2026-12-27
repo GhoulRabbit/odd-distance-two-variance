@@ -1,120 +1,135 @@
-"""Exact checks for the variance bound. No third-party dependencies."""
+"""Check the odd-length distance-two certificates using only rational arithmetic."""
 from fractions import Fraction as F
-from itertools import product
+from math import isqrt
+
+# Rows contain the excluded rank and three free rational certificate parameters.
+cases = [
+    (9, 109, "0.884", "0.109", "1.366"),
+    (11, 447, "0.843", "0.103", "0.995"),
+    (13, 1823, "0.847", "0.084", "1.046"),
+    (15, 7401, "0.8549", "0.0709", "1.103"),
+    (17, 29953, "0.8618", "0.0614", "1.1535"),
+    (19, 120936, "0.86935", "0.0542", "1.2002"),
+]
 
 
-def certify_numbers():
-    v=F(1,101)
-    assert (1-v)*F(197,200)**2-v>F(19,20)
-    assert F(13,9)*F(20,19)<F(8,5)
-    assert F(13,9)+F(8,5)*v<F(3,2)
-    assert 3*v/(1-2*v)<F(1,16)
-    assert F(9,256)*F(197,200)**2>F(17,500)
-    assert F(17,500)-F(33,20)*v>=F(7,400)
-    assert F(9,16)+v*F(13,16)<F(23,40)
-    assert F(117,256)+v*F(13,16)<F(467,1000)
-    assert F(467,1000)+F(3,4)*(1+F(23,40))<F(33,20)
-    assert (F(3,2)*F(23,40)+F(1,2))*F(13,9)+F(3,8)*F(3,2)+F(3,2)<F(41,10)
-    assert F(41,10)**2/(4*F(7,400))==F(1681,7)
-    assert F(169,144)*F(256,117)<3
-    assert (F(1681,7)+F(169,256)*F(13,9)**2)*F(256,117)<540
-    t=F(13,16)
-    for n in range(3,204,2):
-        v=F(1,n); q=(1+3*v)/4
-        assert t*t+3*q/4+q*q/4-2*q*t+(2*t-q)*v==F(117,256)+F(13,16)*v-F(39,64)*v*v
-        assert (1-2*v)*(1-v-t)**2+t*t*v==F(9,256)+F(55,256)*v+F(7,4)*v*v-2*v**3
-    for n in (101,201,501,1001):
-        m=(n-1)//2
-        lo={101:13373,201:13355,501:13343,1001:13338}[n]
-        x=2*(1-F(lo,10000*n))
-        def xiang(t):
-            return ((12*m**3-8*m*m)*t**3-(18*m**4+33*m**3-30*m*m)*t*t
-                    +(36*m**4+12*m**3-3*m*m-18*m+2)*t-(36*m**3-30*m*m))
-        assert xiang(x)>0>xiang(x+F(2,10000*n))
-        b=F(13,9)-F(3,n)-F(540,n*n)
-        print(n,'general lower bound for n*c times 10000, rounded down:',int(b*10000))
-    for n,t in [(23,F(8934,10000)),(25,F(885,1000)),(31,F(8677,10000))]:
-        v=F(1,n); q=(1+3*v)/4
-        u=t*t+3*q/4+q*q/4-2*q*t+(2*t-q)*v
-        p=(1-t)**2+(2*t-1)*v
-        f=lambda c:u*c-p*c*c-t*t*v*(1-c*c)
-        assert 2*t+v>=1+q/4
-        cap=2**(n-2)
-        a,b=0,cap
-        while b-a>1:
-            k=(a+b)//2
-            if f(1-F(k,cap))<0:b=k
-            else:a=k
-        assert f(1-F(a,cap))>=0>f(1-F(b,cap))
-        assert u-2*max(0,p-t*t*v)*(1-F(b,cap))>0
-        print(n,'pure upper bound',a)
+def up(q):
+    """A rational upper bound for the nonnegative square root."""
+    q = F(q)
+    assert q >= 0
+    m = 10**14
+    z = F(1 + isqrt((m*m*q.numerator)//q.denominator), m)
+    assert z*z >= q
+    return z
 
-# Independent five-qubit tests. Real sparse matrices with exact rational entries.
-N=32
-I={(i,i):F(1) for i in range(N)}
-def add(*args):
-    ans={}
-    for A in args:
-        for ij,c in A.items():ans[ij]=ans.get(ij,0)+c
-    return {ij:c for ij,c in ans.items() if c}
-def mul(A,B):
-    rows=[[] for i in range(N)]
-    for (i,j),c in B.items():rows[i].append((j,c))
-    ans={}
-    for (i,j),c in A.items():
-        for k,d in rows[j]:ans[i,k]=ans.get((i,k),0)+c*d
-    return {ij:c for ij,c in ans.items() if c}
-def sc(c,A):
-    return {ij:c*v for ij,v in A.items() if c*v}
-def sub(A,B):return add(A,sc(-1,B))
-def prodtrace(A,B):
-    return sum((v*B.get((j,i),0) for (i,j),v in A.items()),F(0))/N
-def avg(seq):
-    seq=list(seq)
-    return sc(F(1,len(seq)),add(*seq))
-def twirl(A,i):
-    out={}
-    for (x,y),v in A.items():
-        if (x^y)&(1<<i):continue
-        v=(v+A.get((x^(1<<i),y^(1<<i)),0))/2
-        if v:out[x,y]=out[x^(1<<i),y^(1<<i)]=v
-    return out
-def proj(v):
-    return {(i,j):F(x*y,sum(z*z for z in v.values())) for i,x in v.items() for j,y in v.items()}
-def parity(x):return x.bit_count()&1
-def graph():
-    words=[0]+[int(('11010'*2)[i:i+5],2) for i in range(5)]
-    rot=lambda k:((k<<1)&31)|(k>>4)
-    return add(*(proj({x:(-1)**(parity(x&w)^parity(x&rot(x))) for x in range(N)}) for w in words))
-def tilted():
-    return add(*(proj({a:2,15-a:2,16+b:1,31-b:1}) for a,b in ((0,3),(5,6))))
-def test(P,K):
-    assert mul(P,P)==P and prodtrace(I,P)*N==K
-    sums=[F(0)]*6
-    for x,zmask in product(range(N),repeat=2):
-        S={(j^x,j):(-1)**parity(j&zmask) for j in range(N)}
-        w=(x|zmask).bit_count()
-        a=prodtrace(P,S)
-        sums[5-w]+=16*a*a
-        if w==1:assert mul(P,mul(S,P))==sc(a*N/K,P)
-    Ds=[sub(I,sc(4,twirl(P,i))) for i in range(5)]
-    R=avg(Ds);X=[twirl(R,i) for i in range(5)]
-    for i,D in enumerate(Ds):
-        assert X[i]==avg(twirl(D,j) for j in range(5))
-        for j in range(5):assert twirl(D,j)==twirl(Ds[j],i)
-    R2=mul(R,R)
-    a=prodtrace(R,R);b=sum(prodtrace(x,x) for x in X)/5
-    C=sum(prodtrace(d,d) for d in Ds)/5;d=prodtrace(R,R2)
-    h=sum(prodtrace(r,mul(x,x)) for r,x in zip(Ds,X))/5
-    eps=4*prodtrace(P,R2);s=F(4*K,N);c=1-s
-    assert [C,a,b]==[c*c+sum(F(k,5)**j*sums[k] for k in range(5)) for j in (1,2,3)]
-    assert sums[1]+sums[3]>=1-c*c
-    assert max(F(0),(a+3*d)/4-h-(a-b))**2<=eps*(b-h)
-    if K==6:assert eps==0 and a>=F(2,5)*C and a-b>=F(1,10)*(C-a)
-    if K==2:assert sums[4]/(s*s)==F(9,25)
-    print('rank',K,'C,a,b,d,h,epsilon',*(str(v) for v in (C,a,b,d,h,eps)))
-if __name__=='__main__':
-    certify_numbers()
-    test(graph(),6)
-    test(tilted(),2)
-    print('All exact checks passed.')
+
+def certificate(n, K, lam, theta, w):
+    lam, theta, w = map(F, (lam, theta, w))
+    assert n >= 9 and n % 2 and theta > 0 and w >= 0
+    s = F(K, 2**(n-2))
+    c = 1-s
+    r = F(1,n)
+    q = F(n+3,4*n)
+    t = 1-2*r
+    u, p = r+t, r*t
+    H = n*c*s-1+c*c
+    v = H/(n-3)
+    a0 = u*c*s-p*(1-c*c)+c*c
+    b0 = (u*u-p)*c*s-p*u*(1-c*c)+c*c
+    D = a0-q*c
+    assert 0 < s < 1 and (n-1)*s>1 and H >= 0 and D >= 0
+    J = range(2,n-2)
+    x = [k*r for k in range(n+1)]
+    f = [z*z-u*z+p*(k%2) for k,z in enumerate(x)]
+    h = [z**3-(u*u-p)*z+u*p*(k%2) for k,z in enumerate(x)]
+    g = [-f[k]+2*(1-k%2)*z*(z-q) for k,z in enumerate(x)]
+    beta = [-2*((2*(k%2)-1)*(z-q)-r+q) for k,z in enumerate(x)]
+    beta[n] = F(0)  # the shadow test already eliminated ell_n
+    assert all(g[k]>0 and f[k]<=0 for k in J)
+    assert f[1]==h[1]==f[n-2]==h[n-2]==0 and f[n-1]==0
+
+    # Bound adjacent-layer coefficients by d_j sqrt(M y_j).
+    def collect(coeff):
+        assert coeff[1] == 0
+        values = [F(0)]*(n+1)
+        for k in range(2,n-1):
+            j = min(k,n-3)
+            ell = 2*k-1-j
+            cap = H/(ell-ell%2) if ell!=1 else n*c*s
+            values[j] += abs(coeff[k])*up(k*cap*r/s)
+        return values
+
+    alpha = n*s*g[n-1]-(u-q+2*(q-r)+2*(1-r)*c+(1-q)*(s-c)/s)
+    alpha0 = alpha-abs(beta[n-1])*up(2*v)
+    cost = collect(beta)
+    L2 = sum(cost[j]**2/g[j] for j in J)
+    assert alpha0 > L2/4
+    Tmax = D/(1-L2/(4*alpha0))
+    Mmax = Tmax/alpha0
+
+    # Finite comparison with the second-order estimate.
+    A = 2+q-r-2*r*r
+    B = 2*u
+    C = q+r-2*r*r
+    J0 = 1+q-2*r
+    mx = max([F(1)]+[-f[k]/g[k] for k in J])
+    eta = (1-r)*(1-2*r)
+    psi = lambda z: 1-2*q+2*q*z-z*z+eta*(z-z*z-(1-z)**2/(n-1))
+    z0 = (2*q+eta*(1+2*r/(1-r)))/(2*(1+eta/(1-r)))
+    psi0 = psi(z0)
+    assert 0 <= z0 <= 1 and all(psi0 >= psi(z) for z in x)
+    G = psi0*c*up(1/s)
+    t0 = c-a0
+    bet = r*(lam-r)
+    ff = [z*z-lam*z+bet*(j%2) for j,z in enumerate(x)]
+    assert ff[1]==0 and bet >= 0
+    h0 = B*b0-A*a0+C*c-t0*t0/s-w*D-(mx*Tmax+abs(lam-u)*Mmax)**2/s
+    gu = A-B*u-2*t0/s+w-2*(1+1/theta)*bet*bet/p
+    coeff = [B*h[j]-(A-2*t0/s)*f[j]-4*(1+theta)*ff[j]**2+w*g[j]
+             for j in range(n+1)]
+    h0 += min(0,coeff[n-2])*v
+    gm = (B*(u*u-p)-A*u-2*t0*(lam-u)/s+(n-1)*r*r
+          -2*(lam-r)*u*u+(lam*lam-r*r)*r+coeff[n-1]*n*s
+          +w*(alpha-g[n-1]*n*s)-psi0*up(n*Mmax/s))
+    linear = [J0*z-2*(lam-r)*(z*z+(z-r)**2)-w*beta[j]
+              for j,z in enumerate(x)]
+    linear[n-1] += (lam*lam-r*r)*r/s
+    gm += (1+c)*linear[1]-c*linear[n]-abs(linear[n-1]-linear[1])*up(2*v)
+    d = collect([v-linear[1] for v in linear])
+    assert gu >= 0 and min(coeff[j] for j in J)>0
+    gamma = gm-sum(d[j]**2/coeff[j] for j in J)/4
+    assert gamma > 0
+    gap = h0 - G*G/(4*gamma)
+    assert gap > 0 and gu >= F('0.00054') and gamma >= F('5.3')
+    assert min(coeff[j] for j in J) >= F('0.00070')
+    return [n,K-1] + [(10**9*z).__floor__() for z in
+                       (gu,min(coeff[j] for j in J), gamma, gap)]
+
+
+def constants():
+    """Rational margins in the large-n proof and fourth difference."""
+    s, r = F("0.983"), F(1,101)
+    a = F(5,3)
+    z, z2, m, C = map(F,["0.134","1.07","1.34","1.011"])
+    assert 1-r*a > s and (1-r)*s*s-r > F("0.94") > 1/z2
+    assert z2*a*r < z*z and z2*a < m*m and 1+z2*r < C
+    assert z2*(1+up(2*C*r*a/(1-2*r))/s) < F("1.3")
+    assert F(25,32)*(m+z*z2) < F("1.17")
+    assert F(5,4)*(m+(r*a/s+z)*z2) < F("1.89")
+    lam = F(5,8)
+    assert max(4*lam**3/27,(1-lam)**2/5) < F(1,25)
+    assert 4*m*C/25 + 4*lam*up(F("1.3")*C)*F(3,8) + lam**2*F("1.3")*r < F("1.32")
+    assert F(7,4)-2*r > F("1.73")
+    loss = F(3,2)*m
+    assert F(25,32)*z2+F(1,2)+loss/4+F("1.17")+F("1.89")+F("1.32")-F("1.73") < F("4.5")
+    assert F(45,8)*C-F(49,10)*(F(1,4)-loss*r) < F("4.6")
+    assert (F("4.5")+F("4.6"))*F(32,25) < 12
+    assert 4*lam*lam*(1/lam-1)**4-(4*lam*lam-1) == -F(9,25)
+
+
+if __name__ == "__main__":
+    constants()
+    print("n | K_max <= | floors of 10^9 times gu, min(coeff), gamma, gap")
+    for row in cases:
+        print(" | ".join(map(str,certificate(*row))))
+

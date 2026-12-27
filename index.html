@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A variance bound for odd-length binary quantum codes of distance two · Zirun Nie</title>
-<meta name="description" content="A dimension bound for arbitrary binary distance-two quantum codes at odd block length. The first-order relative deficit from the Singleton ceiling is at least 13/9 times the reciprocal length.">
-<meta name="citation_title" content="A variance bound for odd-length binary quantum codes of distance two">
+<title>Dimension bounds for odd-length binary quantum codes of distance two · Zirun Nie</title>
+<meta name="description" content="The Smolin–Smith–Wehner dimension is optimal in product eigenspaces at all odd lengths. For unrestricted codes the asymptotic deficit coefficient exceeds 5/3. We improve five finite bounds.">
+<meta name="citation_title" content="Dimension bounds for odd-length binary quantum codes of distance two">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/odd-distance-two-variance/paper.pdf">
@@ -29,29 +28,27 @@ nav a:first-child:hover{background:#183d39}
 a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
 [lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
 footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
-</style>
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header>
-<div class="series">Quantum information theory · Preprint 1.0</div>
-<h1>A variance bound for odd-length binary quantum codes of distance two</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
-</header>
-<nav aria-label="Paper and reproducibility">
-<a href="paper.pdf">Read the paper</a>
-<a href="paper.tex">Source</a>
-<a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/odd-distance-two-variance/blob/v1.0/check.py">Exact tests</a>
-</nav>
-<h2>Dimension bounds for single-qubit error detection</h2><p>How large can a binary quantum code be if it detects every single-qubit error?</p>
-<p>At odd length n the Singleton bound is 2^(n−2). We prove that n times the relative deficit is at least 13/9 − 3/n − 540/n² for all odd n ≥ 101. The bound treats arbitrary code subspaces, including impure and nonadditive codes. The first-order coefficient improves on 4/3 in <a href="https://aixiv.online/abs/2612.03867">Chucheng Xiang's December 2026 paper</a>, which strengthened <a href="https://arxiv.org/abs/quant-ph/9704043">Rains's bound</a> for odd-length distance-two binary quantum codes.</p>
-<p>Two partial-trace complements agree after erasure of the other site. This identity and a common kernel constraint force a variance loss. A cubic weight estimate yields the dimension bound and the necessary limiting distribution of Pauli weights at the new coefficient. We also give a quadratic inequality for pure codes. The optimal order of the deficit and the seven-qubit dimension-25 question remain open.</p>
-<h2 lang="zh">奇数长度量子检错码的维数上界</h2><p>奇数长度的量子检错码最多能保留多少维？</p>
-<p lang="zh">对于能检出任意单量子比特错误的二元量子码，本文把相对 Singleton 上限的损失下界的首项系数从 4/3 提到 13/9。证明同时考察从两个位置出发擦除量子比特的结果，也适用于各位置偏差不同的码。</p>
-<h2>Verification</h2>
-<p>Exact checks use only the Python standard library. Run <code>python check.py</code>. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
-
-<footer>
-<p>Zirun Nie (2026). <cite>A variance bound for odd-length binary quantum codes of distance two</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0">https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0</a></p>
-<p>I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
-</footer></main></body></html>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
+<h1>Dimension bounds for odd-length binary quantum codes of distance two</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/odd-distance-two-variance">Repository</a></nav>
+<p>The Smolin–Smith–Wehner dimension is optimal in product eigenspaces at all odd lengths. For unrestricted codes the asymptotic deficit coefficient exceeds 5/3. We improve five finite bounds.</p>
+<h2>Original problem</h2>
+<p><a href="https://aixiv.online/pdf/2612.03867">Xiang, Theorems 2, 3 and 6, Table 2 and Section 6(i)</a></p>
+<p>What is the largest dimension of a binary quantum code detecting every single-qubit error at odd length?</p><p>At lengths 9, 11, 13, 15, 17 and 19 we give upper bounds 108, 444, 1815, 7379, 29879 and 120669 for general codes. Along increasing odd lengths n, the lower limit of n(1−K/2^(n−2)) is strictly greater than 5/3. For every odd n ≥ 3, if some nonscalar tensor product of local matrices acts as a nonzero scalar on the entire code, the maximum dimension is 2^(n−2) − binom(n−1,(n−1)/2)/2. The seven-qubit unrestricted maximum remains 24 or 25.</p><p><a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v1.0">First edition</a> · <a href="https://github.com/GhoulRabbit/odd-distance-two-variance/tree/ea7c500041ca66d560976deda5265ed5c2cc18b7">Previous revision</a> · <a href="https://github.com/GhoulRabbit/odd-distance-two-variance/blob/v2.0/README.md">Verification and comparison</a></p>
+<section lang="zh"><h2>奇数长度二元量子检错码的维数界</h2><p>奇数长度的二元量子码检测任意单比特错误，维数最大能到多少？十一至十九比特的五项一般上界得到改进，九比特给出 Titov 所得 108 的另一证明。奇数长度趋于无穷时，相对 Singleton 亏损乘以长度的下极限严格超过 5/3。若有非标量的局部矩阵张量积在整个码上作用为同一个非零标量，Smolin、Smith 和 Wehner 的构造在每个奇数长度都达到最优。</p></section>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. Dimension bounds for odd-length binary quantum codes of distance two. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/odd-distance-two-variance/tree/v2.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<h2>Finite checks</h2><ul><li><a href="cert-results.txt">cert-results.txt</a></li><li><a href="certcheck.py">certcheck.py</a></li><li><a href="certificates.json">certificates.json</a></li><li><a href="check.py">check.py</a></li><li><a href="crosscheck.py">crosscheck.py</a></li><li><a href="find_cert.py">find_cert.py</a></li><li><a href="VERIFICATION.md">VERIFICATION.md</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/odd-distance-two-variance/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+</main></body></html>
